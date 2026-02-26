@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBuild - AI App Generator | Build Apps with Natural Language</title>
+    <meta name="description" content="Create professional web apps by describing what you need. No coding required. AI-powered instant app generation.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --gray: #64748b;
+            --light: #f1f5f9;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* AI Input Section */
+        .ai-input-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--light);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        textarea.input-field {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Quick Templates */
+        .quick-templates {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .template-btn {
+            padding: 0.75rem;
+            background: var(--light);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .template-btn:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .template-btn-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .template-btn-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Generated Preview */
+        .preview-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            min-height: 600px;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .device-switcher {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--light);
+            padding: 0.25rem;
+            border-radius: 8px;
+        }
+
+        .device-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .device-btn.active {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-frame {
+            border: 2px solid var(--light);
+            border-radius: 8px;
+            background: white;
+            min-height: 500px;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .preview-frame.mobile {
+            max-width: 375px;
+        }
+
+        .preview-frame.tablet {
+            max-width: 768px;
+        }
+
+        .preview-frame.desktop {
+            max-width: 100%;
+        }
+
+        .preview-content {
+            padding: 2rem;
+        }
+
+        .preview-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            color: var(--gray);
+        }
+
+        .preview-empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Features Grid */
+        .features-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature-card {
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid var(--light);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .quick-templates {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Code Display */
+        .code-block {
+            background: var(--dark);
+            color: #a0f;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--dark);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🧠</span>
+                SmartBuild
+            </div>
+            <nav class="nav-buttons">
+                <button class="btn btn-outline" onclick="showExamples()">
+                    📚 Examples
+                </button>
+                <button class="btn btn-primary" onclick="showPricing()">
+                    🚀 Get Started Free
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Build Apps With Your Words</h1>
+        <p>Describe what you need. AI builds it instantly. No coding required.</p>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Stats -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Apps Created</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">30s</div>
+                <div class="stat-label">Average Build Time</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Free Forever</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Lines of Code Needed</div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- AI Input Section -->
+            <div class="ai-input-section">
+                <h2 class="section-title">
+                    <span>✨</span>
+                    Describe Your App
+                </h2>
+
+                <div class="input-group">
+                    <label class="input-label">What kind of app do you need?</label>
+                    <select class="input-field" id="appType" onchange="updatePrompt()">
+                        <option value="">Select type...</option>
+                        <option value="booking">Booking/Appointment System</option>
+                        <option value="portfolio">Portfolio/Showcase</option>
+                        <option value="ecommerce">Online Store</option>
+                        <option value="restaurant">Restaurant/Menu</option>
+                        <option value="landing">Landing Page</option>
+                        <option value="dashboard">Dashboard/Analytics</option>
+                        <option value="blog">Blog/Content Site</option>
+                        <option value="directory">Directory/Listings</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Business/Project Name</label>
+                    <input type="text" class="input-field" id="businessName" placeholder="e.g., Joe's Barbershop" onchange="updatePrompt()">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Tell us more (optional)</label>
+                    <textarea class="input-field" id="description" placeholder="e.g., I need online booking, show my services and prices, modern blue design"></textarea>
+                </div>
+
+                <p style="font-size: 0.85rem; color: var(--gray); margin-bottom: 1rem;">
+                    💡 Or try these quick templates:
+                </p>
+
+                <div class="quick-templates">
+                    <button class="template-btn" onclick="loadQuickTemplate('barbershop')">
+                        <div class="template-btn-icon">✂️</div>
+                        <div class="template-btn-title">Barbershop</div>
+                    </button>
+                    <button class="template-btn" onclick="loadQuickTemplate('restaurant')">
+                        <div class="template-btn-icon">🍕</div>
+                        <div class="template-btn-title">Restaurant</div>
+                    </button>
+                    <button class="template-btn" onclick="loadQuickTemplate('gym')">
+                        <div class="template-btn-icon">💪</div>
+                        <div class="template-btn-title">Gym/Fitness</div>
+                    </button>
+                    <button class="template-btn" onclick="loadQuickTemplate('photographer')">
+                        <div class="template-btn-icon">📸</div>
+                        <div class="template-btn-title">Photography</div>
+                    </button>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 1rem;" onclick="generateApp()">
+                    <span>🚀</span>
+                    Generate My App
+                </button>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <div class="preview-header">
+                    <h2 class="section-title" style="margin: 0;">
+                        <span>👁️</span>
+                        Live Preview
+                    </h2>
+                    <div class="device-switcher">
+                        <button class="device-btn active" onclick="setDevice('desktop')" title="Desktop">🖥️</button>
+                        <button class="device-btn" onclick="setDevice('tablet')" title="Tablet">💻</button>
+                        <button class="device-btn" onclick="setDevice('mobile')" title="Mobile">📱</button>
+                    </div>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>🧠 AI is building your app...</p>
+                </div>
+
+                <div class="preview-frame desktop" id="previewFrame">
+                    <div id="previewContent">
+                        <div class="preview-empty">
+                            <div class="preview-empty-icon">🎨</div>
+                            <h3>Your app will appear here</h3>
+                            <p>Fill in the details and click "Generate My App"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons" id="actionButtons" style="display: none;">
+                    <button class="btn btn-success" onclick="downloadApp()">
+                        <span>💾</span> Download HTML
+                    </button>
+                    <button class="btn btn-primary" onclick="editApp()">
+                        <span>✏️</span> Customize
+                    </button>
+                    <button class="btn btn-warning" onclick="deployApp()">
+                        <span>🌐</span> Publish Online
+                    </button>
+                    <button class="btn btn-outline" onclick="shareApp()">
+                        <span>🔗</span> Share Link
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <h2 class="section-title">
+                <span>⚡</span>
+                Why SmartBuild?
+            </h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">AI-Powered</h3>
+                    <p class="feature-description">Advanced AI understands your needs and builds exactly what you want</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Instant Generation</h3>
+                    <p class="feature-description">Get a fully functional app in seconds, not weeks</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">100% Responsive</h3>
+                    <p class="feature-description">Works perfectly on all devices - mobile, tablet, desktop</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">Beautiful Design</h3>
+                    <p class="feature-description">Professional, modern designs that impress your customers</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3 class="feature-title">Export Anywhere</h3>
+                    <p class="feature-description">Download as HTML or deploy to web with one click</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">You Own It</h3>
+                    <p class="feature-description">Full code ownership, no vendor lock-in, totally free</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Deploy -->
+    <div class="modal" id="deployModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🚀 Publish Your App</h2>
+                <button class="modal-close" onclick="closeModal('deployModal')">×</button>
+            </div>
+            <p style="margin-bottom: 1.5rem; color: var(--gray);">
+                Choose where to publish your app:
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <button class="btn btn-primary" onclick="deployToNetlify()">
+                    <span>🌐</span> Netlify (Recommended)
+                </button>
+                <button class="btn btn-outline" onclick="deployToGitHub()">
+                    <span>📦</span> GitHub Pages
+                </button>
+                <button class="btn btn-outline" onclick="deployToVercel()">
+                    <span>▲</span> Vercel
+                </button>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--gray);">
+                All options are 100% free and include SSL certificates
+            </p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✅</span>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <script>
+        // App Templates Database
+        const appTemplates = {
+            barbershop: {
+                type: 'booking',
+                name: 'Modern Cuts Barbershop',
+                description: 'Professional barbershop with online booking',
+                colors: {
+                    primary: '#1a1a1a',
+                    secondary: '#d4af37',
+                    background: '#ffffff'
+                }
+            },
+            restaurant: {
+                type: 'restaurant',
+                name: 'Bella Italia Restaurant',
+                description: 'Italian restaurant with online menu and reservations',
+                colors: {
+                    primary: '#c41e3a',
+                    secondary: '#228b22',
+                    background: '#fff8e7'
+                }
+            },
+            gym: {
+                type: 'booking',
+                name: 'PowerFit Gym',
+                description: 'Modern fitness center with class schedules',
+                colors: {
+                    primary: '#ff6b35',
+                    secondary: '#004e89',
+                    background: '#f7f7f7'
+                }
+            },
+            photographer: {
+                type: 'portfolio',
+                name: 'John Doe Photography',
+                description: 'Professional photography portfolio',
+                colors: {
+                    primary: '#2c3e50',
+                    secondary: '#e74c3c',
+                    background: '#ecf0f1'
+                }
+            }
+        };
+
+        let currentApp = null;
+
+        // Load Quick Template
+        function loadQuickTemplate(templateName) {
+            const template = appTemplates[templateName];
+            document.getElementById('appType').value = template.type;
+            document.getElementById('businessName').value = template.name;
+            document.getElementById('description').value = template.description;
+            
+            showToast(`${template.name} template loaded!`, '✨');
+        }
+
+        // Update Prompt Preview
+        function updatePrompt() {
+            const type = document.getElementById('appType').value;
+            const name = document.getElementById('businessName').value;
+            
+            if (type && name) {
+                showToast('Looking good! Ready to generate', '👍');
+            }
+        }
+
+        // Generate App (AI Simulation)
+        function generateApp() {
+            const appType = document.getElementById('appType').value;
+            const businessName = document.getElementById('businessName').value;
+            const description = document.getElementById('description').value;
+
+            if (!appType || !businessName) {
+                showToast('Please fill in app type and business name', '⚠️');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('previewContent').style.display = 'none';
+
+            // Simulate AI generation
+            setTimeout(() => {
+                const generatedApp = createApp(appType, businessName, description);
+                displayApp(generatedApp);
+                
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('previewContent').style.display = 'block';
+                document.getElementById('actionButtons').style.display = 'flex';
+                
+                showToast('App generated successfully! 🎉', '✅');
+            }, 2000);
+        }
+
+        // Create App Based on Type
+        function createApp(type, name, description) {
+            const templates = {
+                booking: createBookingApp,
+                portfolio: createPortfolioApp,
+                ecommerce: createEcommerceApp,
+                restaurant: createRestaurantApp,
+                landing: createLandingApp,
+                dashboard: createDashboardApp,
+                blog: createBlogApp,
+                directory: createDirectoryApp
+            };
+
+            return templates[type] ? templates[type](name, description) : createLandingApp(name, description);
+        }
+
+        // Booking App Template
+        function createBookingApp(name, description) {
+            return `
+                <div style="font-family: 'Inter', sans-serif; max-width: 100%; margin: 0 auto;">
+                    <!-- Header -->
+                    <header style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: white; padding: 2rem; text-align: center;">
+                        <h1 style="margin: 0; font-size: 2.5rem; font-weight: 800;">${name}</h1>
+                        <p style="margin: 1rem 0 0; font-size: 1.1rem; opacity: 0.9;">${description || 'Professional services & online booking'}</p>
+                    </header>
+
+                    <!-- Hero Section -->
+                    <section style="padding: 4rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Book Your Appointment Online</h2>
+                        <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.95;">Available 7 days a week • Walk-ins welcome</p>
+                        <button style="padding: 1.25rem 3rem; background: white; color: #667eea; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                            Book Now
+                        </button>
+                    </section>
+
+                    <!-- Services -->
+                    <section style="padding: 4rem 2rem; background: #f8f9fa;">
+                        <div style="max-width: 1200px; margin: 0 auto;">
+                            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: #1a1a1a;">Our Services</h2>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                                ${createServiceCard('✂️', 'Haircut', '$35', 'Professional cut & style')}
+                                ${createServiceCard('🪒', 'Shave', '$25', 'Traditional hot towel shave')}
+                                ${createServiceCard('💈', 'Combo', '$55', 'Haircut + Shave package')}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Booking Form -->
+                    <section style="padding: 4rem 2rem; background: white;">
+                        <div style="max-width: 600px; margin: 0 auto;">
+                            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem; color: #1a1a1a;">Book Appointment</h2>
+                            <form style="display: flex; flex-direction: column; gap: 1.5rem;">
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333;">Name</label>
+                                    <input type="text" placeholder="Your name" style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333;">Phone</label>
+                                    <input type="tel" placeholder="(555) 123-4567" style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333;">Service</label>
+                                    <select style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+                                        <option>Haircut - $35</option>
+                                        <option>Shave - $25</option>
+                                        <option>Combo - $55</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333;">Date & Time</label>
+                                    <input type="datetime-local" style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+                                </div>
+                                <button type="submit" style="padding: 1.25rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer;">
+                                    Confirm Booking
+                                </button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- Contact -->
+                    <section style="padding: 3rem 2rem; background: #1a1a1a; color: white; text-align: center;">
+                        <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Visit Us</h3>
+                        <p style="font-size: 1.1rem; margin: 0.5rem 0;">📍 123 Main Street, City, State 12345</p>
+                        <p style="font-size: 1.1rem; margin: 0.5rem 0;">📞 (555) 123-4567</p>
+                        <p style="font-size: 1.1rem; margin: 0.5rem 0;">🕒 Mon-Sat: 9am-7pm | Sun: 10am-5pm</p>
+                    </section>
+
+                    <!-- Footer -->
+                    <footer style="padding: 2rem; background: #0a0a0a; color: white; text-align: center;">
+                        <p style="margin: 0; opacity: 0.7;">&copy; 2024 ${name}. All rights reserved.</p>
+                    </footer>
+                </div>
+            `;
+        }
+
+        function createServiceCard(icon, title, price, description) {
+            return `
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">${icon}</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #1a1a1a;">${title}</h3>
+                    <p style="font-size: 2rem; font-weight: 800; color: #667eea; margin: 0.5rem 0;">${price}</p>
+                    <p style="color: #666; margin: 0;">${description}</p>
+                </div>
+            `;
+        }
+
+        // Restaurant App Template
+        function createRestaurantApp(name, description) {
+            return `
+                <div style="font-family: 'Inter', sans-serif;">
+                    <header style="background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%); color: white; padding: 2rem; text-align: center;">
+                        <h1 style="margin: 0; font-size: 3rem; font-weight: 800;">${name}</h1>
+                        <p style="margin: 1rem 0 0; font-size: 1.2rem;">${description || 'Authentic Italian Cuisine'}</p>
+                    </header>
+
+                    <section style="padding: 4rem 2rem; background: #fff8e7; text-align: center;">
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: #1a1a1a;">Our Menu</h2>
+                        <p style="font-size: 1.1rem; color: #666; margin-bottom: 3rem;">Fresh ingredients, traditional recipes, modern presentation</p>
+                        
+                        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                            ${createMenuItem('🍝', 'Pasta Carbonara', '$18', 'Creamy pasta with pancetta')}
+                            ${createMenuItem('🍕', 'Margherita Pizza', '$16', 'Fresh mozzarella & basil')}
+                            ${createMenuItem('🥩', 'Bistecca Fiorentina', '$42', 'Grilled T-bone steak')}
+                            ${createMenuItem('🍰', 'Tiramisu', '$12', 'Classic Italian dessert')}
+                        </div>
+                    </section>
+
+                    <section style="padding: 4rem 2rem; background: #c41e3a; color: white; text-align: center;">
+                        <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Reserve a Table</h2>
+                        <button style="padding: 1.25rem 3rem; background: white; color: #c41e3a; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer;">
+                            Book Now
+                        </button>
+                    </section>
+
+                    <footer style="padding: 2rem; background: #1a1a1a; color: white; text-align: center;">
+                        <p>📍 456 Italian Street | 📞 (555) 987-6543 | 🕒 Daily 11am-10pm</p>
+                        <p style="margin-top: 1rem; opacity: 0.7;">&copy; 2024 ${name}</p>
+                    </footer>
+                </div>
+            `;
+        }
+
+        function createMenuItem(icon, name, price, description) {
+            return `
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">${icon}</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #1a1a1a;">${name}</h3>
+                    <p style="font-size: 1.8rem; font-weight: 800; color: #c41e3a; margin: 0.5rem 0;">${price}</p>
+                    <p style="color: #666;">${description}</p>
+                </div>
+            `;
+        }
+
+        // Portfolio App Template
+        function createPortfolioApp(name, description) {
+            return `
+                <div style="font-family: 'Inter', sans-serif; background: #1a1a1a; color: white;">
+                    <header style="padding: 4rem 2rem; text-align: center;">
+                        <h1 style="font-size: 4rem; margin-bottom: 1rem; font-weight: 900;">${name}</h1>
+                        <p style="font-size: 1.5rem; color: #aaa;">${description || 'Visual Storyteller'}</p>
+                    </header>
+
+                    <section style="padding: 4rem 2rem;">
+                        <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                            ${createPortfolioItem('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800', 'Nature Photography')}
+                            ${createPortfolioItem('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800', 'Urban Landscapes')}
+                            ${createPortfolioItem('https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800', 'Portrait Work')}
+                            ${createPortfolioItem('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800', 'Event Coverage')}
+                        </div>
+                    </section>
+
+                    <section style="padding: 4rem 2rem; background: #2a2a2a; text-align: center;">
+                        <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Let's Work Together</h2>
+                        <button style="padding: 1.25rem 3rem; background: white; color: #1a1a1a; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer;">
+                            Contact Me
+                        </button>
+                    </section>
+
+                    <footer style="padding: 2rem; text-align: center; border-top: 1px solid #333;">
+                        <p>📧 hello@${name.toLowerCase().replace(/\s/g, '')}.com | 📸 @${name.toLowerCase().replace(/\s/g, '')}</p>
+                        <p style="margin-top: 1rem; opacity: 0.7;">&copy; 2024 ${name}</p>
+                    </footer>
+                </div>
+            `;
+        }
+
+        function createPortfolioItem(imageUrl, title) {
+            return `
+                <div style="position: relative; overflow: hidden; border-radius: 12px; cursor: pointer; height: 300px;">
+                    <img src="${imageUrl}" alt="${title}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.8));">
+                        <h3 style="margin: 0; font-size: 1.3rem;">${title}</h3>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Landing Page Template
+        function createLandingApp(name, description) {
+            return `
+                <div style="font-family: 'Inter', sans-serif;">
+                    <header style="padding: 1.5rem 2rem; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100;">
+                        <div style="max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+                            <h1 style="margin: 0; font-size: 1.8rem; font-weight: 800; color: #1a1a1a;">${name}</h1>
+                            <button style="padding: 0.75rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 50px; font-weight: 700; cursor: pointer;">
+                                Get Started
+                            </button>
+                        </div>
+                    </header>
+
+                    <section style="padding: 6rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+                        <div style="max-width: 800px; margin: 0 auto;">
+                            <h2 style="font-size: 4rem; margin-bottom: 1.5rem; font-weight: 900; line-height: 1.2;">
+                                ${description || 'Transform Your Business Today'}
+                            </h2>
+                            <p style="font-size: 1.5rem; margin-bottom: 3rem; opacity: 0.95;">
+                                Join thousands of satisfied customers who trust ${name}
+                            </p>
+                            <button style="padding: 1.5rem 4rem; background: white; color: #667eea; border: none; border-radius: 50px; font-size: 1.2rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+                                Start Free Trial
+                            </button>
+                        </div>
+                    </section>
+
+                    <section style="padding: 6rem 2rem; background: white;">
+                        <div style="max-width: 1200px; margin: 0 auto;">
+                            <h2 style="text-align: center; font-size: 3rem; margin-bottom: 4rem; color: #1a1a1a;">Why Choose Us?</h2>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                                ${createFeature('⚡', 'Lightning Fast', 'Get results in seconds, not hours')}
+                                ${createFeature('🔒', 'Secure & Safe', 'Bank-level encryption for your data')}
+                                ${createFeature('💰', 'Best Value', '50% cheaper than competitors')}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section style="padding: 6rem 2rem; background: #f8f9fa; text-align: center;">
+                        <h2 style="font-size: 3rem; margin-bottom: 2rem; color: #1a1a1a;">Ready to Get Started?</h2>
+                        <p style="font-size: 1.3rem; color: #666; margin-bottom: 3rem;">No credit card required • Cancel anytime • 14-day free trial</p>
+                        <button style="padding: 1.5rem 4rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 50px; font-size: 1.2rem; font-weight: 800; cursor: pointer;">
+                            Sign Up Free
+                        </button>
+                    </section>
+
+                    <footer style="padding: 3rem 2rem; background: #1a1a1a; color: white; text-align: center;">
+                        <p style="margin: 0; opacity: 0.7;">&copy; 2024 ${name}. All rights reserved.</p>
+                    </footer>
+                </div>
+            `;
+        }
+
+        function createFeature(icon, title, description) {
+            return `
+                <div style="text-align: center;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">${icon}</div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1rem; color: #1a1a1a;">${title}</h3>
+                    <p style="font-size: 1.1rem; color: #666; line-height: 1.6;">${description}</p>
+                </div>
+            `;
+        }
+
+        // E-commerce Template
+        function createEcommerceApp(name, description) {
+            return createLandingApp(name, `Shop the best ${description || 'products'} online`);
+        }
+
+        // Dashboard Template
+        function createDashboardApp(name, description) {
+            return createLandingApp(name, `${description || 'Powerful analytics and insights'}`);
+        }
+
+        // Blog Template
+        function createBlogApp(name, description) {
+            return createLandingApp(name, `${description || 'Stories, insights, and ideas'}`);
+        }
+
+        // Directory Template
+        function createDirectoryApp(name, description) {
+            return createLandingApp(name, `${description || 'Find what you need, fast'}`);
+        }
+
+        // Display Generated App
+        function displayApp(html) {
+            currentApp = html;
+            document.getElementById('previewContent').innerHTML = html;
+        }
+
+        // Device Switcher
+        function setDevice(device) {
+            const frame = document.getElementById('previewFrame');
+            frame.className = `preview-frame ${device}`;
+            
+            document.querySelectorAll('.device-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Download App
+        function downloadApp() {
+            if (!currentApp) return;
+
+            const fullHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${document.getElementById('businessName').value || 'My App'}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body style="margin: 0; padding: 0;">
+${currentApp}
+</body>
+</html>`;
+
+            const blob = new Blob([fullHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${document.getElementById('businessName').value.toLowerCase().replace(/\s/g, '-') || 'my-app'}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showToast('App downloaded successfully!', '💾');
+        }
+
+        // Deploy Functions
+        function deployApp() {
+            document.getElementById('deployModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function deployToNetlify() {
+            showToast('Opening Netlify... Follow instructions to deploy', '🌐');
+            setTimeout(() => {
+                window.open('https://app.netlify.com/drop', '_blank');
+            }, 1000);
+            closeModal('deployModal');
+        }
+
+        function deployToGitHub() {
+            showToast('Opening GitHub... Create a new repository', '📦');
+            setTimeout(() => {
+                window.open('https://github.com/new', '_blank');
+            }, 1000);
+            closeModal('deployModal');
+        }
+
+        function deployToVercel() {
+            showToast('Opening Vercel... Sign up to deploy', '▲');
+            setTimeout(() => {
+                window.open('https://vercel.com/new', '_blank');
+            }, 1000);
+            closeModal('deployModal');
+        }
+
+        // Share App
+        function shareApp() {
+            const shareText = `Check out my app built with SmartBuild: ${document.getElementById('businessName').value}`;
+            if (navigator.share) {
+                navigator.share({
+                    title: document.getElementById('businessName').value,
+                    text: shareText
+                });
+            } else {
+                navigator.clipboard.writeText(shareText);
+                showToast('Share text copied to clipboard!', '📋');
+            }
+        }
+
+        // Edit App
+        function editApp() {
+            showToast('Opening code editor...', '✏️');
+            // In production, this would open a code editor
+        }
+
+        // Show Examples
+        function showExamples() {
+            showToast('Scroll down to see example templates!', '📚');
+            window.scrollTo({
+                top: document.querySelector('.quick-templates').offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show Pricing
+        function showPricing() {
+            showToast('SmartBuild is 100% FREE forever!', '🎉');
+        }
+
+        // Toast Notification
+        function showToast(message, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Auto-save to localStorage
+        setInterval(() => {
+            if (currentApp) {
+                localStorage.setItem('smartbuild_last_app', currentApp);
+                localStorage.setItem('smartbuild_last_config', JSON.stringify({
+                    type: document.getElementById('appType').value,
+                    name: document.getElementById('businessName').value,
+                    description: document.getElementById('description').value
+                }));
+            }
+        }, 5000);
+
+        // Load last app on startup
+        window.addEventListener('load', () => {
+            const lastApp = localStorage.getItem('smartbuild_last_app');
+            const lastConfig = localStorage.getItem('smartbuild_last_config');
+            
+            if (lastConfig) {
+                const config = JSON.parse(lastConfig);
+                document.getElementById('appType').value = config.type || '';
+                document.getElementById('businessName').value = config.name || '';
+                document.getElementById('description').value = config.description || '';
+            }
+        });
+    </script>
+</body>
+</html>
